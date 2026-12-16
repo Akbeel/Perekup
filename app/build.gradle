@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.perekup.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.perekup.game"
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName "10.2"
+    }
+
+    // Постоянный ключ: обновления ставятся поверх старой версии и профили не теряются.
+    // Не теряй файл perekup.keystore!
+    signingConfigs {
+        perekup {
+            storeFile file('perekup.keystore')
+            storePassword 'perekup123'
+            keyAlias 'perekup'
+            keyPassword 'perekup123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.perekup
+        }
+        debug {
+            signingConfig signingConfigs.perekup
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
